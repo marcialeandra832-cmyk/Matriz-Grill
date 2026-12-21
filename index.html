@@ -711,7 +711,7 @@ footer{background:#120E0C;padding:110px 0 50px}
         <span class="linha"><span>da cidade.</span></span>
       </h1>
       <div class="apoio">
-        <p class="sub">Chapa quente, chopp gelado e música ao vivo toda sexta. 30 anos na Rua Padre Anchieta, em Videira.</p>
+        <p class="sub" data-semshow="Chapa quente e chopp gelado. 30 anos na Rua Padre Anchieta, em Videira.">Chapa quente, chopp gelado e música ao vivo toda sexta. 30 anos na Rua Padre Anchieta, em Videira.</p>
         <div class="lado-acoes">
           <div class="acoes">
             <a class="btn btn-mel" href="https://wa.me/5549999328763?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa%20no%20Matriz%20Grill." target="_blank" rel="noopener">Reservar mesa</a>
@@ -734,6 +734,13 @@ footer{background:#120E0C;padding:110px 0 50px}
 
   <div class="marquee" aria-hidden="true"><div class="m-trilho" id="mTrilho"><div class="m-grupo"><span class="cheio">Chapa quente</span><i><svg viewBox="0 0 600 320" aria-hidden="true"><path d="M8 312 L300 20 L592 312" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span class="vazado">Chopp gelado</span><i><svg viewBox="0 0 600 320" aria-hidden="true"><path d="M8 312 L300 20 L592 312" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span class="cheio">Ao vivo toda sexta</span><i><svg viewBox="0 0 600 320" aria-hidden="true"><path d="M8 312 L300 20 L592 312" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span class="vazado">Desde 1996</span><i><svg viewBox="0 0 600 320" aria-hidden="true"><path d="M8 312 L300 20 L592 312" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div><div class="m-grupo"><span class="cheio">Chapa quente</span><i><svg viewBox="0 0 600 320" aria-hidden="true"><path d="M8 312 L300 20 L592 312" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span class="vazado">Chopp gelado</span><i><svg viewBox="0 0 600 320" aria-hidden="true"><path d="M8 312 L300 20 L592 312" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span class="cheio">Ao vivo toda sexta</span><i><svg viewBox="0 0 600 320" aria-hidden="true"><path d="M8 312 L300 20 L592 312" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span class="vazado">Desde 1996</span><i><svg viewBox="0 0 600 320" aria-hidden="true"><path d="M8 312 L300 20 L592 312" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div></div></div>
 
+  <a class="faixa-especial" id="faixaFim" href="#agenda" data-ir="agenda" hidden>
+    <div class="wrap">
+      <span class="rotulo-esp">Fim de ano</span>
+      <span class="data-esp" data-fimano="faixa"></span>
+      <span class="ver-esp">Ver horários</span>
+    </div>
+  </a>
   <div class="chapa bg-foto" data-bgk="F_TABUA" style="--op:.3">
     <div class="wrap">
       <div class="topo rv">
@@ -852,33 +859,40 @@ footer{background:#120E0C;padding:110px 0 50px}
   <div class="wrap">
     <div class="topo-area bg-foto" data-bgk="BANDA_JPG" style="--op:.45">
       <h1 class="gigante">Agenda</h1>
-      <p class="sub">Quem toca nas próximas semanas e os horários da casa. Aberto de terça a domingo, das 17h30 às 22h30.</p>
+      <p class="sub" data-semshow="Horários de fim de ano e da semana normal.">Quem toca nas próximas semanas e os horários da casa. Aberto de terça a domingo, das 17h30 às 22h30.</p>
     </div>
     <div class="prog-cab">
       <h2>Próximos shows</h2>
-      <p>Ao vivo toda sexta, a partir das 20h30. Mesa reservada pelo WhatsApp até as 20h45.</p>
+      <p data-semshow="O ao vivo deste ano já encerrou.">Ao vivo toda sexta, a partir das 20h30. Mesa reservada pelo WhatsApp até as 20h45.</p>
     </div>
     <div class="prog" id="prog"></div>
     <div class="prog-cab">
-      <h2>Horários da casa</h2>
+      <h2 id="titHorarios">Horários da casa</h2>
+    </div>
+    <div class="lista-dias" id="fimAno" hidden>
+      <div class="linha-dia especial"><span class="d">24 e 25/12</span><span class="o">Fechado</span><span class="h">Natal</span></div>
+      <div class="linha-dia"><span class="d">26 a 28/12</span><span class="o">Casa aberta</span><span class="h">17h30 às 22h30</span></div>
+      <div class="linha-dia especial"><span class="d">29/12 a 11/01</span><span class="o">Fechado</span><span class="h">Recesso</span></div>
+      <div class="linha-dia"><span class="d">12/01/27</span><span class="o">Voltamos ao atendimento normal</span><span class="h">17h30 às 22h30</span></div>
+      <h3 class="mes-prog">Semana normal</h3>
     </div>
     <div class="lista-dias">
       <div class="linha-dia rv"><span class="d">Terça</span><span class="o">Casa aberta</span><span class="h">17h30 às 22h30</span></div>
       <div class="linha-dia rv"><span class="d">Quarta</span><span class="o">Casa aberta</span><span class="h">17h30 às 22h30</span></div>
       <div class="linha-dia rv"><span class="d">Quinta</span><span class="o">Casa aberta</span><span class="h">17h30 às 22h30</span></div>
-      <div class="linha-dia rv"><span class="d">Sexta</span><span class="o">Ao vivo, show a partir das 20h30</span><span class="h">17h30 às 22h30</span></div>
+      <div class="linha-dia rv"><span class="d">Sexta</span><span class="o" data-semshow="Casa aberta">Ao vivo, show a partir das 20h30</span><span class="h">17h30 às 22h30</span></div>
       <div class="linha-dia rv"><span class="d">Sábado</span><span class="o">Casa aberta</span><span class="h">17h30 às 22h30</span></div>
       <div class="linha-dia rv"><span class="d">Domingo</span><span class="o">Casa aberta</span><span class="h">17h30 às 22h30</span></div>
     </div>
     <div class="fechar-agenda">
       <div class="caixa caixa-mel rv">
-        <h3>Garanta a mesa da sexta</h3>
-        <p>A reserva é pelo WhatsApp e vale até as 20h45.</p>
-        <a class="btn btn-escuro" href="https://wa.me/5549999328763?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa%20pra%20sexta." target="_blank" rel="noopener">Reservar pelo WhatsApp</a>
+        <h3 data-semshow="Reserve sua mesa">Garanta a mesa da sexta</h3>
+        <p data-semshow="A reserva é pelo WhatsApp.">A reserva é pelo WhatsApp e vale até as 20h45.</p>
+        <a class="btn btn-escuro" data-semzap href="https://wa.me/5549999328763?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa%20pra%20sexta." target="_blank" rel="noopener">Reservar pelo WhatsApp</a>
       </div>
       <div class="caixa caixa-escura rv">
         <h3>Entre no grupo do WhatsApp</h3>
-        <p style="color:var(--creme2)">Toda semana, o artista da sexta sai primeiro no grupo do Matriz no WhatsApp.</p>
+        <p style="color:var(--creme2)" data-semshow="As próximas atrações saem primeiro no grupo do Matriz no WhatsApp.">Toda semana, o artista da sexta sai primeiro no grupo do Matriz no WhatsApp.</p>
         <a class="btn btn-linha" href="https://chat.whatsapp.com/JrkpvZwuntW8oRBd3V7EpU" target="_blank" rel="noopener">Entrar no grupo</a>
       </div>
       <div class="caixa caixa-vinho rv">
@@ -1145,6 +1159,14 @@ var SHOWS = [
   { dia: '2026-12-11', artista: 'Renan Thalles', foto: '/midia/sexta-11-12.jpg', fundo: '/midia/fundo/sexta-11-12.jpg' },
   { dia: '2026-12-18', artista: 'Marco Aurélio e Anderson', foto: '/midia/sexta-18-12.jpg', fundo: '/midia/fundo/sexta-18-12.jpg' },
 ];
+/* FIM DE ANO — o aviso aparece sozinho e some sozinho no dia da volta.
+   fechado: dias avulsos fechados | aberta: segundas em que a casa abre
+   recesso: primeiro dia do recesso | volta: dia em que a casa reabre */
+var FIM_DE_ANO = { fechado: ['2026-12-24', '2026-12-25'], aberta: ['2026-12-28'], recesso: '2026-12-29', volta: '2027-01-12' };
+function casaAbre(dia) {
+  if (FIM_DE_ANO.fechado.indexOf(dia) > -1 || (dia >= FIM_DE_ANO.recesso && dia < FIM_DE_ANO.volta)) return false;
+  return FIM_DE_ANO.aberta.indexOf(dia) > -1 || new Date(dia + 'T00:00:00Z').getUTCDay() !== 1;
+}
 /* a "sexta da semana" da página inicial é a próxima sexta da lista acima */
 var HOJE_SP = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10);
 var SEMANA = { sexta: SHOWS.filter(function (s) { return !s.especial && s.dia >= HOJE_SP && new Date(s.dia + 'T00:00:00Z').getUTCDay() === 5; })
@@ -1173,6 +1195,24 @@ var SEMANA = { sexta: SHOWS.filter(function (s) { return !s.especial && s.dia >=
   } else {
     document.querySelectorAll('[data-sx="texto"]').forEach(function(el){el.textContent='Show a partir das 20h30. Quem toca na semana sai primeiro no grupo do WhatsApp e no Instagram.'});
   }
+  /* ---------- Fim de ano: sem show marcado até a volta do recesso ---------- */
+  if(HOJE_SP<FIM_DE_ANO.volta){
+    var emRecesso=HOJE_SP>=FIM_DE_ANO.recesso;
+    document.querySelector('[data-fimano]').textContent=emRecesso?'Em recesso. Atendimento normal a partir de 12/01/27':(HOJE_SP<='2026-12-25'?'Fechado 24 e 25/12. Recesso de 29/12 a 11/01':'Recesso de 29/12 a 11/01');
+    document.getElementById('faixaFim').hidden=false;
+    document.getElementById('fimAno').hidden=false;
+    document.getElementById('titHorarios').textContent='Horário de fim de ano';
+    if(!sxVale){
+      document.querySelectorAll('[data-semshow]').forEach(function(el){el.textContent=el.dataset.semshow});
+      var fa=function(k,f){document.querySelectorAll('[data-sx="'+k+'"]').forEach(f)}, zapMesa='https://wa.me/5549999328763?text='+encodeURIComponent('Olá! Quero reservar uma mesa no Matriz Grill.');
+      fa('quando',function(el){el.textContent='Música ao vivo'});
+      fa('titulo',function(el){el.innerHTML='Até a<br>próxima.'});
+      fa('texto',function(el){el.textContent='O ao vivo deste ano já encerrou. As próximas atrações saem primeiro no grupo do WhatsApp e no Instagram.'});
+      fa('zap',function(el){el.textContent='Reservar mesa';el.href=zapMesa});
+      document.querySelectorAll('[data-semzap]').forEach(function(el){el.href=zapMesa});
+      var selo=document.querySelector('.atracao .selo-cedo'); if(selo)selo.style.display='none';
+    }
+  }
   /* fundos desfocados: usa a versão já pronta da pasta midia/fundo */
   var FUNDO_SEXTA=(sxVale&&sx.foto)?(sx.fundo||'/midia/fundo/banda.jpg'):(sxVale?'/midia/fundo/hero.jpg':'/midia/fundo/banda.jpg');
   document.querySelectorAll('[data-bgk]').forEach(function(el){var k=el.dataset.bgk,v=ASSETS[k]; if(!v)return; if(el.classList.contains('bg-foto')) v=(k==='E_SEXTA')?FUNDO_SEXTA:v.replace('/midia/','/midia/fundo/'); el.style.setProperty('--bg','url('+v+')')});
@@ -1200,7 +1240,7 @@ var SEMANA = { sexta: SHOWS.filter(function (s) { return !s.especial && s.dia >=
     if(caixa){
       var html='';
       if(!prox.length){
-        html='<p class="prog-vazio">Ao vivo toda sexta, a partir das 20h30. As próximas atrações saem primeiro no grupo do WhatsApp e no Instagram.</p>';
+        html='<p class="prog-vazio">'+(HOJE_SP<FIM_DE_ANO.volta?'':'Ao vivo toda sexta, a partir das 20h30. ')+'As próximas atrações saem primeiro no grupo do WhatsApp e no Instagram.</p>';
       } else {
         var p=prox[0], x=dados(p), linha=[];
         if(p.vespera) linha.push('Véspera de feriado.');
@@ -1366,11 +1406,15 @@ var SEMANA = { sexta: SHOWS.filter(function (s) { return !s.especial && s.dia >=
 
   /* ---------- Aberto agora ---------- */
   function status(){
-    var d=new Date(), dia=d.getDay(), m=d.getHours()*60+d.getMinutes();
-    var abre=17*60+30, fecha=22*60+30, aberto=dia!==1 && m>=abre && m<fecha, txt;
+    var sp=new Date(Date.now()-3*36e5), hoje=sp.toISOString().slice(0,10), m=sp.getUTCHours()*60+sp.getUTCMinutes();
+    var abre=17*60+30, fecha=22*60+30, aberto=casaAbre(hoje) && m>=abre && m<fecha, txt;
     if(aberto){txt='Aberto agora, até 22h30';}
-    else if(dia!==1 && m<abre){txt='Abre hoje às 17h30';}
-    else{var am=(dia+1)%7; txt=am===1?'Fechado. Abre terça às 17h30':'Fechado. Abre amanhã às 17h30';}
+    else if(casaAbre(hoje) && m<abre){txt='Abre hoje às 17h30';}
+    else{
+      var n=0, px; do{n++; px=new Date(sp.getTime()+n*864e5).toISOString().slice(0,10)}while(!casaAbre(px)&&n<40);
+      var NOMES=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+      txt=(hoje>=FIM_DE_ANO.recesso&&hoje<FIM_DE_ANO.volta?'Em recesso':'Fechado')+'. Abre '+(n===1?'amanhã':(n<7?NOMES[new Date(px+'T00:00:00Z').getUTCDay()]:'dia '+px.slice(8)+'/'+px.slice(5,7)))+' às 17h30';
+    }
     document.querySelectorAll('[data-status]').forEach(function(el){el.classList.toggle('fechado',!aberto);el.querySelector('em').textContent=txt;});
   }
   status(); setInterval(status,60000);
