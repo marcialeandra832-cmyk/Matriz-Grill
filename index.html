@@ -863,7 +863,7 @@ footer{background:#120E0C;padding:110px 0 50px}
     </div>
     <div class="prog-cab">
       <h2>Próximos shows</h2>
-      <p data-semshow="O ao vivo deste ano já encerrou.">Ao vivo toda sexta, a partir das 20h30. Mesa reservada pelo WhatsApp até as 20h45.</p>
+      <p data-semshow="O ao vivo deste ano já encerrou." data-volta="O ao vivo volta na sexta, #, a partir das 20h30. Mesa reservada pelo WhatsApp até as 20h45.">Ao vivo toda sexta, a partir das 20h30. Mesa reservada pelo WhatsApp até as 20h45.</p>
     </div>
     <div class="prog" id="prog"></div>
     <div class="prog-cab">
@@ -886,7 +886,7 @@ footer{background:#120E0C;padding:110px 0 50px}
     </div>
     <div class="fechar-agenda">
       <div class="caixa caixa-mel rv">
-        <h3 data-semshow="Reserve sua mesa">Garanta a mesa da sexta</h3>
+        <h3 data-semshow="Reserve sua mesa" data-volta="Garanta a mesa de #">Garanta a mesa da sexta</h3>
         <p data-semshow="A reserva é pelo WhatsApp.">A reserva é pelo WhatsApp e vale até as 20h45.</p>
         <a class="btn btn-escuro" data-semzap href="https://wa.me/5549999328763?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa%20pra%20sexta." target="_blank" rel="noopener">Reservar pelo WhatsApp</a>
       </div>
@@ -1158,6 +1158,9 @@ var SHOWS = [
   { dia: '2026-12-04', artista: 'Willian Amaral', foto: '/midia/sexta-04-12.jpg', fundo: '/midia/fundo/sexta-04-12.jpg' },
   { dia: '2026-12-11', artista: 'Renan Thalles', foto: '/midia/sexta-11-12.jpg', fundo: '/midia/fundo/sexta-11-12.jpg' },
   { dia: '2026-12-18', artista: 'Marco Aurélio e Anderson', foto: '/midia/sexta-18-12.jpg', fundo: '/midia/fundo/sexta-18-12.jpg' },
+  { dia: '2027-01-15', artista: 'João Victor e José', foto: '/midia/sexta-27-11.jpg', fundo: '/midia/fundo/sexta-27-11.jpg' },
+  { dia: '2027-01-22', artista: 'Léo e Zimmer', foto: '' },
+  { dia: '2027-01-29', artista: 'Marco Aurélio e Anderson', foto: '/midia/sexta-18-12.jpg', fundo: '/midia/fundo/sexta-18-12.jpg' },
 ];
 /* FIM DE ANO — o aviso aparece sozinho e some sozinho no dia da volta.
    fechado: dias avulsos fechados | aberta: segundas em que a casa abre
@@ -1192,6 +1195,12 @@ var SEMANA = { sexta: SHOWS.filter(function (s) { return !s.especial && s.dia >=
       var ajusta=function(){if(fim.naturalWidth)fig.style.aspectRatio=String(Math.min(1.5,Math.max(.75,fim.naturalWidth/fim.naturalHeight)))};
       if(fim){fim.addEventListener('load',ajusta);ajusta()}}
     poe('zap',function(el){el.href='https://wa.me/5549999328763?text='+encodeURIComponent('Olá! Quero reservar uma mesa pra sexta, '+sxCurto+'.')});
+    /* show a mais de uma semana: os botões dizem a data, pra ninguém achar que é nesta sexta */
+    if(Date.parse(sx.dia)-Date.parse(HOJE_SP)>6*864e5){
+      poe('zap',function(el){el.textContent='Reservar pra '+sxCurto});
+      document.querySelectorAll('[data-semzap]').forEach(function(el){el.href='https://wa.me/5549999328763?text='+encodeURIComponent('Olá! Quero reservar uma mesa pra sexta, '+sxCurto+'.')});
+      document.querySelectorAll('[data-volta]').forEach(function(el){el.textContent=el.dataset.volta.replace('#',sxDia.getDate()+' de '+MESES[sxDia.getMonth()])});
+    }
   } else {
     document.querySelectorAll('[data-sx="texto"]').forEach(function(el){el.textContent='Show a partir das 20h30. Quem toca na semana sai primeiro no grupo do WhatsApp e no Instagram.'});
   }
@@ -1233,7 +1242,7 @@ var SEMANA = { sexta: SHOWS.filter(function (s) { return !s.especial && s.dia >=
       return {wd:wd,d:d,m:m,nome:nome,hora:hora,curto:dois(d)+'/'+dois(m+1),quando:f===0?'Hoje':(f===1?'Amanhã':''),
         titulo:s.especial||nome||'Atração a confirmar',
         zap:'https://wa.me/5549999328763?text='+encodeURIComponent('Olá! Quero reservar uma mesa pra '+DIAS[wd].toLowerCase()+', '+d+'/'+(m+1)+'.'),
-        botao:'Reservar '+((wd===0||wd===6)?'pro ':'pra ')+DIAS[wd].toLowerCase(),
+        botao:'Reservar '+(f>6?'pra '+d+'/'+(m+1):((wd===0||wd===6)?'pro ':'pra ')+DIAS[wd].toLowerCase()),
         alt:(s.especial?s.especial:(nome||'Atração'))+', '+DIAS[wd].toLowerCase()+', '+d+' de '+MES[m]+', no Matriz Grill'};
     };
     var caixa=document.getElementById('prog');
